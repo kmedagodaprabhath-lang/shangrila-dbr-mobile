@@ -4,7 +4,11 @@ import pandas as pd
 try:
     import customtkinter as ctk
 except ImportError:
-    ctk = None
+    class _DummyCTk:
+        CTkFrame = object
+        CTk = object
+        CTkToplevel = object
+    ctk = _DummyCTk()
 try:
     from tkinter import ttk, messagebox
 except ImportError:
@@ -94,6 +98,7 @@ def save_users_df(df: pd.DataFrame):
         for s_name, s_df in other_sheets.items():
             s_df.to_excel(writer, sheet_name=s_name, index=False)
         df.to_excel(writer, sheet_name=USER_SHEET, index=False)
+
 
 
 class UserManagementView(ctk.CTkFrame):
