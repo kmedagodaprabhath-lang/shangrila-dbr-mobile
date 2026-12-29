@@ -1,8 +1,12 @@
 try:
     import customtkinter as ctk
 except ImportError:
-    ctk = None
-from user_manager import load_users_df
+    class _DummyCTk:
+        CTkFrame = object
+        CTk = object
+        CTkToplevel = object
+    ctk = _DummyCTk()
+    from user_manager import load_users_df
 
 # Luxury Neon Dark Palette
 BG_DARK = "#060d13"
