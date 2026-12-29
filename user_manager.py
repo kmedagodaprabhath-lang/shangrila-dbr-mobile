@@ -1,7 +1,10 @@
 import os
 import datetime
 import pandas as pd
-import customtkinter as ctk
+try:
+    import customtkinter as ctk
+except ImportError:
+    ctk = None
 from tkinter import ttk, messagebox
 
 # Always lock Master_Data.xlsx to the exact folder where this script lives (e.g., j:\DBR\)
