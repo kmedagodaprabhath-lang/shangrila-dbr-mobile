@@ -5,7 +5,11 @@ try:
     import customtkinter as ctk
 except ImportError:
     ctk = None
-from tkinter import ttk, messagebox
+try:
+    from tkinter import ttk, messagebox
+except ImportError:
+    ttk = None
+    messagebox = None
 
 # Always lock Master_Data.xlsx to the exact folder where this script lives (e.g., j:\DBR\)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
