@@ -1,4 +1,7 @@
-import customtkinter as ctk
+try:
+    import customtkinter as ctk
+except ImportError:
+    ctk = None
 from user_manager import load_users_df
 
 # Luxury Neon Dark Palette
